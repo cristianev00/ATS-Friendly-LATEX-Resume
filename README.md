@@ -1,39 +1,45 @@
-# Resume
+# ATS Resume Template
 
-ATS-friendly LaTeX resume template for a master's-level full-stack software engineer.
+A compact LaTeX resume template built for ATS-safe parsing and recruiter-friendly scanning.
 
-## Files
+It is designed around a simple rule: if a recruiter opens it for 10 seconds, they should understand the candidate quickly; if an ATS parses it, it should read cleanly as normal text.
 
-- `cv.tex`: main entrypoint
-- `resume_content.tex`: resume sections and content
-- `my_cv.cls`: shared LaTeX class and formatting
-- `cv.pdf`: generated resume output
+## Preview
 
-## Build
+![Resume preview](preview/resume-preview.png)
 
-Generate the PDF with:
+## Why This Template Exists
 
-```bash
-latexmk -pdf -interaction=nonstopmode cv.tex
-```
+Most resume templates look good and parse badly.
 
-Clean generated LaTeX artifacts with:
+This one takes the opposite approach:
 
-```bash
-latexmk -c cv.tex
-```
+- one-column layout
+- standard section names
+- plain text contact header
+- no icons, no tables, no decorative boxes
+- readable typography
+- clean PDF text extraction
 
-## Edit
+That makes it a good base for software engineering resumes, especially when you want one source of truth that is easy to edit and easy to tailor.
 
-Update header/contact info in `cv.tex`.
+## Repo Tour
 
-Update sections, dates, bullets, and skills in `resume_content.tex`.
+- `cv.tex`
+  Main entrypoint. This is where the header/contact info is wired.
 
-Update layout and reusable macros in `my_cv.cls`.
+- `resume_content.tex`
+  The real resume content: education, skills, experience, languages, certifications, and any future projects.
 
-## Current Structure
+- `my_cv.cls`
+  Shared formatting and reusable LaTeX macros.
 
-The resume follows this ATS-oriented order:
+- `cv.pdf`
+  Current generated output.
+
+## Current Resume Structure
+
+The template currently follows this ATS-oriented order:
 
 1. Education
 2. Technical Skills
@@ -41,4 +47,76 @@ The resume follows this ATS-oriented order:
 4. Languages
 5. Certifications
 
-An optional `Projects` section can be added later using the `\projectentry` macro already defined in `my_cv.cls`.
+There is also optional support for adding a `Projects` section later if it adds stronger proof than the work history already does.
+
+## Build
+
+Generate the PDF:
+
+```bash
+latexmk -pdf -interaction=nonstopmode cv.tex
+```
+
+Clean LaTeX artifacts:
+
+```bash
+latexmk -c cv.tex
+```
+
+## How To Edit
+
+### 1. Update contact info
+
+Edit the header in `cv.tex`:
+
+```tex
+\resumeheader{Name}{email@example.com}{https://portfolio.site}{https://linkedin.com/in/handle}{+123456789}
+```
+
+Empty fields are omitted automatically, so you can leave LinkedIn or phone blank if needed.
+
+### 2. Update resume content
+
+Edit `resume_content.tex`.
+
+Use the existing macros:
+
+- `\educationentry`
+- `\experienceentry`
+- `\projectentry`
+- `\skillgroup`
+- `\resumeitem`
+
+### 3. Adjust layout
+
+Edit `my_cv.cls` if you want to change spacing, font sizing, or macro behavior.
+
+## ATS Notes
+
+This template intentionally avoids several common resume mistakes:
+
+- no multi-column layout
+- no icon-only contact row
+- no image/photo requirement
+- no infographic style skill blocks
+- no decorative separators that matter more than text
+
+If you change the template, keep this mental test:
+
+`Can an ATS read this as a plain text document from top to bottom?`
+
+If the answer is unclear, the formatting is probably too fancy.
+
+## Good Customization Ideas
+
+- Add LinkedIn to the header.
+- Tailor the skills section to a target role.
+- Mirror keywords from job descriptions in the experience bullets.
+- Add a small `Projects` section only when it strengthens the story.
+- Keep coursework short and only under the most relevant degree.
+
+## Philosophy
+
+This is not a “beautiful design” resume template.
+
+It is a practical, high-signal, low-risk template for getting through ATS systems and helping recruiters understand your profile fast.

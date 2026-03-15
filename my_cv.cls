@@ -66,10 +66,11 @@
     \par
 }
 
-\newcommand{\educationentry}[4]{%
+\newcommand{\educationentry}[5]{%
     \resumeheading{#1}{#3}%
     \ifstrempty{#2}{}{{#2\par}}%
     \ifstrempty{#4}{}{{#4\par}}%
+    \ifstrempty{#5}{}{{\textbf{Relevant Coursework:} #5\par}}%
     \vspace{0.45em}
 }
 

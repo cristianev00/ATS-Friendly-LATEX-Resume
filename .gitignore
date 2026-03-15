@@ -17,3 +17,8 @@
 
 # Temp folders
 tmp/
+tmp_check/
+tmp_review/
+
+# Preview cache
+preview/cv.pdf.png
