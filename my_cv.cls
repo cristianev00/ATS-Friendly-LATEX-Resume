@@ -11,6 +11,7 @@
 \RequirePackage[scaled=0.95]{helvet}
 \renewcommand{\familydefault}{\sfdefault}
 \RequirePackage[margin=0.78in, top=0.72in, bottom=0.78in]{geometry}
+\RequirePackage{graphicx}
 \RequirePackage{titlesec}
 \RequirePackage{enumitem}
 \RequirePackage{hyperref}
@@ -30,9 +31,33 @@
 \titleformat{\section}
   {\bfseries\large}
   {}{0pt}{}
-\titlespacing*{\section}{0pt}{1.1em}{0.45em}
+\titlespacing*{\section}{0pt}{0.9em}{0.35em}
 
+\newif\ifchinaresume
+\chinaresumefalse
 \newcounter{resumecontactcount}
+\newlength{\chinaheaderphotowidth}
+\setlength{\chinaheaderphotowidth}{0.98in}
+\newlength{\chinaheaderphotoheight}
+\setlength{\chinaheaderphotoheight}{1.18in}
+\newlength{\chinaheadergap}
+\setlength{\chinaheadergap}{0.28em}
+\newlength{\chinaheadernamesep}
+\setlength{\chinaheadernamesep}{0.36em}
+\newlength{\chinaheaderbottomspace}
+\setlength{\chinaheaderbottomspace}{0.16em}
+\newlength{\chinaeducationgap}
+\setlength{\chinaeducationgap}{0.36em}
+\newlength{\chinaexperiencegap}
+\setlength{\chinaexperiencegap}{0.42em}
+\newlength{\chinaprojectgap}
+\setlength{\chinaprojectgap}{0.42em}
+\newlength{\chinaskillrowgap}
+\setlength{\chinaskillrowgap}{0.06em}
+\newlength{\chinabulletitemsep}
+\setlength{\chinabulletitemsep}{0.16em}
+\newlength{\chinabullettopsep}
+\setlength{\chinabullettopsep}{0.22em}
 
 \newcommand{\resumefieldsep}{\enspace|\enspace}
 
@@ -44,24 +69,75 @@
     }%
 }
 
+\newcommand{\resumeplainfield}[1]{%
+    \ifstrempty{#1}{}{%
+        \ifnum\value{resumecontactcount}>0\resumefieldsep\fi
+        \stepcounter{resumecontactcount}%
+        #1%
+    }%
+}
+
+\newcommand{\applychinaresumestyle}{%
+    \chinaresumetrue
+    \geometry{a4paper, margin=0.72in, top=0.42in, bottom=0.72in}%
+    \titleformat{\section}
+      {\bfseries\large}
+      {}{0pt}{}
+      [\vspace{0.16em}\titleline{\titlerule[0.35pt]}]%
+    \titlespacing*{\section}{0pt}{0.88em}{0.48em}%
+}
+
 \newcommand{\resumeheader}[5]{%
     \begin{center}
         {\fontsize{19}{22}\selectfont\bfseries #1\par}
         \vspace{0.35em}
         \setcounter{resumecontactcount}{0}%
         \ifstrempty{#2}{}{\resumecontactfield{Email}{\href{mailto:#2}{#2}}}%
-        \ifstrempty{#3}{}{\resumecontactfield{Portfolio}{\href{#3}{#3}}}%
-        \ifstrempty{#4}{}{\resumecontactfield{LinkedIn}{\href{#4}{#4}}}%
+        \ifstrempty{#3}{}{\resumecontactfield{Portfolio}{#3}}%
+        \ifstrempty{#4}{}{\resumecontactfield{LinkedIn}{#4}}%
         \ifstrempty{#5}{}{\resumecontactfield{Phone}{#5}}%
         \par
     \end{center}
     \vspace{0.35em}
 }
 
+\newcommand{\chinaresumeheader}[7]{%
+    \noindent
+    \begin{minipage}[t]{\dimexpr\textwidth-\chinaheaderphotowidth-\chinaheadergap\relax}
+        \vspace{0pt}%
+        {\fontsize{19}{22}\selectfont\bfseries #1\par}
+        \vspace{\chinaheadernamesep}
+        {\fontsize{9.5}{11}\selectfont
+        \setcounter{resumecontactcount}{0}%
+        \ifstrempty{#2}{}{\resumeplainfield{\href{mailto:#2}{#2}}}%
+        \ifstrempty{#3}{}{\resumeplainfield{#3}}%
+        \ifstrempty{#4}{}{\resumeplainfield{#4}}%
+        \par
+        \setcounter{resumecontactcount}{0}%
+        \ifstrempty{#5}{}{\resumeplainfield{#5}}%
+        \ifstrempty{#6}{}{\resumeplainfield{WeChat: #6}}%
+        \par}%
+    \end{minipage}\hfill
+    \begin{minipage}[t]{\chinaheaderphotowidth}
+        \vspace{0pt}%
+        \raggedleft
+        \IfFileExists{#7}{%
+            \includegraphics[width=\chinaheaderphotowidth,height=\chinaheaderphotoheight,keepaspectratio]{#7}%
+        }{%
+            \fbox{%
+                \parbox[c][\dimexpr\chinaheaderphotoheight-2\fboxsep-2\fboxrule\relax][c]{\dimexpr\chinaheaderphotowidth-2\fboxsep-2\fboxrule\relax}{%
+                    \centering\footnotesize Profile Photo%
+                }%
+            }%
+        }%
+    \end{minipage}
+    \par\vspace{\chinaheaderbottomspace}
+}
+
 \newcommand{\resumeheading}[2]{%
     \noindent\textbf{#1}%
     \ifstrempty{#2}{}{%
-        \hfill #2%
+        \hfill \ifchinaresume{\fontsize{9.5}{11}\selectfont #2}\else #2\fi
     }%
     \par
 }
@@ -71,31 +147,36 @@
     \ifstrempty{#2}{}{{#2\par}}%
     \ifstrempty{#4}{}{{#4\par}}%
     \ifstrempty{#5}{}{{\textbf{Relevant Coursework:} #5\par}}%
-    \vspace{0.45em}
+    \ifchinaresume\vspace{\chinaeducationgap}\else\vspace{0.3em}\fi
 }
 
 \newcommand{\experienceentry}[4]{%
     \resumeheading{#1}{#3}%
     \ifstrempty{#2}{}{{#2\par}}%
     \ifstrempty{#4}{}{#4}%
-    \vspace{0.5em}
+    \ifchinaresume\vspace{\chinaexperiencegap}\else\vspace{0.35em}\fi
 }
 
 \newcommand{\projectentry}[4]{%
     \resumeheading{#1}{#3}%
     \ifstrempty{#2}{}{{#2\par}}%
     \ifstrempty{#4}{}{#4}%
-    \vspace{0.45em}
+    \ifchinaresume\vspace{\chinaprojectgap}\else\vspace{0.3em}\fi
 }
 
 \newcommand{\skillgroup}[2]{%
     \noindent
     \ifstrempty{#1}{#2}{\textbf{#1:} #2}%
     \par
+    \ifchinaresume\vspace{\chinaskillrowgap}\fi
 }
 
 \newenvironment{resumebullets}{%
-    \begin{itemize}[leftmargin=1.3em, itemsep=0.18em, topsep=0.25em, parsep=0pt, partopsep=0pt]
+    \ifchinaresume
+        \begin{itemize}[leftmargin=1.3em, itemsep=\chinabulletitemsep, topsep=\chinabullettopsep, parsep=0.04em, partopsep=0pt]
+    \else
+        \begin{itemize}[leftmargin=1.3em, itemsep=0.1em, topsep=0.15em, parsep=0pt, partopsep=0pt]
+    \fi
 }{%
     \end{itemize}
 }

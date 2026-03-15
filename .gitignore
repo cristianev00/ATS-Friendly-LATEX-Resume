@@ -22,3 +22,7 @@ tmp_review/
 
 # Preview cache
 preview/cv.pdf.png
+preview/cv_china.pdf.png
+preview_china/
+preview_china_fresh/
+preview_china_latest/

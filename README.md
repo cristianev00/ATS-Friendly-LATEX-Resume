@@ -1,45 +1,62 @@
-# ATS Resume Template
+# ATS + China Resume Template
 
-A compact LaTeX resume template built for ATS-safe parsing and recruiter-friendly scanning.
+A compact LaTeX resume template with two outputs built from one shared content source:
 
-It is designed around a simple rule: if a recruiter opens it for 10 seconds, they should understand the candidate quickly; if an ATS parses it, it should read cleanly as normal text.
+- `cv.tex` for ATS-first applications
+- `cv_china.tex` for China-facing applications with photo and WeChat support
+
+The point is simple: keep the content synchronized, but let the presentation adapt to the market.
 
 ## Preview
 
-![Resume preview](preview/resume-preview.png)
+### ATS Resume
+
+![ATS resume preview](preview/resume-preview.png)
+
+### China Resume
+
+![China resume preview](preview/china-resume-preview.png)
 
 ## Why This Template Exists
 
-Most resume templates look good and parse badly.
+Most resume templates optimize for decoration first and parsing second.
 
-This one takes the opposite approach:
+This repo does the opposite:
 
-- one-column layout
+- one-column layouts
 - standard section names
-- plain text contact header
-- no icons, no tables, no decorative boxes
-- readable typography
-- clean PDF text extraction
+- clean text extraction
+- minimal visual noise
+- shared content across multiple resume variants
 
-That makes it a good base for software engineering resumes, especially when you want one source of truth that is easy to edit and easy to tailor.
+That makes it useful for software engineering resumes where you want one source of truth, fast customization, and low formatting risk.
 
-## Repo Tour
+## Template Structure
 
 - `cv.tex`
-  Main entrypoint. This is where the header/contact info is wired.
+  ATS/default resume entrypoint
+
+- `cv_china.tex`
+  China-facing English resume entrypoint with photo and WeChat support
 
 - `resume_content.tex`
-  The real resume content: education, skills, experience, languages, certifications, and any future projects.
+  Shared body content for education, skills, experience, languages, and certifications
 
 - `my_cv.cls`
-  Shared formatting and reusable LaTeX macros.
+  Shared class file with the ATS header and the China-specific header/style hooks
+
+- `assets/profile.jpg`
+  Photo used by the China resume
 
 - `cv.pdf`
-  Current generated output.
+  Generated ATS PDF
 
-## Current Resume Structure
+- `cv_china.pdf`
+  Generated China-facing PDF
 
-The template currently follows this ATS-oriented order:
+## Current Section Order
+
+Both resumes currently use:
 
 1. Education
 2. Technical Skills
@@ -47,39 +64,36 @@ The template currently follows this ATS-oriented order:
 4. Languages
 5. Certifications
 
-There is also optional support for adding a `Projects` section later if it adds stronger proof than the work history already does.
+There is still optional support for a `Projects` section if it adds real value.
 
 ## Build
 
-Generate the PDF:
+Build the ATS resume:
 
 ```bash
 latexmk -pdf -interaction=nonstopmode cv.tex
+```
+
+Build the China resume:
+
+```bash
+latexmk -pdf -interaction=nonstopmode cv_china.tex
 ```
 
 Clean LaTeX artifacts:
 
 ```bash
 latexmk -c cv.tex
+latexmk -c cv_china.tex
 ```
 
-## How To Edit
+## How To Customize
 
-### 1. Update contact info
-
-Edit the header in `cv.tex`:
-
-```tex
-\resumeheader{Name}{email@example.com}{https://portfolio.site}{https://linkedin.com/in/handle}{+123456789}
-```
-
-Empty fields are omitted automatically, so you can leave LinkedIn or phone blank if needed.
-
-### 2. Update resume content
+### Update shared resume content
 
 Edit `resume_content.tex`.
 
-Use the existing macros:
+Available content macros:
 
 - `\educationentry`
 - `\experienceentry`
@@ -87,36 +101,68 @@ Use the existing macros:
 - `\skillgroup`
 - `\resumeitem`
 
-### 3. Adjust layout
+### Update ATS contact info
 
-Edit `my_cv.cls` if you want to change spacing, font sizing, or macro behavior.
+Edit the header in `cv.tex`:
+
+```tex
+\resumeheader{Name}{email@example.com}{\href{https://portfolio.site}{portfolio.site}}{\href{https://linkedin.com/in/handle}{handle}}{+123456789}
+```
+
+### Update China contact info
+
+Edit the header in `cv_china.tex`:
+
+```tex
+\chinaresumeheader{Name}{email@example.com}{\href{https://portfolio.site}{portfolio.site}}{}{+123456789}{wechat-id}{assets/profile.jpg}
+```
+
+Arguments:
+
+1. name
+2. email
+3. portfolio display/link
+4. LinkedIn display/link
+5. phone
+6. WeChat ID
+7. photo path
+
+### Update formatting
+
+Edit `my_cv.cls`.
+
+The ATS and China layouts intentionally share content but not all spacing rules. The China version has its own header and spacing controls so you can tune it without breaking the ATS output.
 
 ## ATS Notes
 
-This template intentionally avoids several common resume mistakes:
+The ATS version intentionally avoids:
 
-- no multi-column layout
-- no icon-only contact row
-- no image/photo requirement
-- no infographic style skill blocks
-- no decorative separators that matter more than text
+- photo requirements
+- icons
+- multi-column body layouts
+- tables
+- decorative boxes
+- non-standard section names
 
-If you change the template, keep this mental test:
+If a formatting change makes you wonder whether a parser can still read the file top-to-bottom as normal text, it is probably the wrong change for `cv.tex`.
 
-`Can an ATS read this as a plain text document from top to bottom?`
+## China Variant Notes
 
-If the answer is unclear, the formatting is probably too fancy.
+The China version is still professional and restrained, but it is allowed to be slightly more presentation-aware:
 
-## Good Customization Ideas
+- photo in the header
+- WeChat in contact info
+- thin section divider lines
+- A4 page setup
 
-- Add LinkedIn to the header.
-- Tailor the skills section to a target role.
-- Mirror keywords from job descriptions in the experience bullets.
-- Add a small `Projects` section only when it strengthens the story.
-- Keep coursework short and only under the most relevant degree.
+It stays in English and avoids adding broader personal-profile fields unless you explicitly want them.
 
 ## Philosophy
 
-This is not a “beautiful design” resume template.
+This is not a “fancy template” repo.
 
-It is a practical, high-signal, low-risk template for getting through ATS systems and helping recruiters understand your profile fast.
+It is a practical resume system:
+
+- ATS-safe where ATS safety matters
+- region-adapted where local expectations matter
+- shared content so updates do not drift across versions
